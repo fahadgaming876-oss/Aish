@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aish ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:radial-gradient(circle at top,#2a003d,#000);
+    font-family:'Segoe UI',sans-serif;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(0,0,0,0.65);
+    padding:30px;
+    border-radius:25px;
+    width:90%;
+    max-width:420px;
+    text-align:center;
+    box-shadow:0 0 35px rgba(255,0,120,0.45);
+    animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px) scale(0.95);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+p{
+    font-size:17px;
+    line-height:1.9;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:12px;
+}
+
+.next{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 15px #ff4d6d;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+    box-shadow:0 0 15px #ff4d6d;
+}
+
+.no{
+    background:#444;
+    color:white;
+    position:absolute;
+}
+
+.corner{
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    font-size:12px;
+    opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content"></div>
+<div class="corner">follow @itz_fahad.22</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let page = 1;
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+function nextPage(){
+  playMusic();
+  page++;
+  render();
+}
+
+function moveNo(btn){
+  btn.style.top = Math.random()*80 + "%";
+  btn.style.left = Math.random()*80 + "%";
+}
+
+function render(){
+  const c = document.getElementById("content");
+
+  if(page===1){
+    c.innerHTML=`
+    <p>
+    Suno… 🌙<br>
+    mujhe tum se kuch kehna hai,<br>
+    dil bohot dinon se ye baat sambhaal ke baitha hai.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===2){
+    c.innerHTML=`
+    <p>
+    Maine mohabbat ko lafzon me dhoondha tha,<br>
+    phir tum mili Aish…<br>
+    aur ehsaas ne likhna chhod diya.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===3){
+    c.innerHTML=`
+    <p>
+    Tumhari ek muskurahat,<br>
+    mere saare thake hue din utaar leti hai.<br>
+    Tum baat karo ya na karo,<br>
+    dil tumse har pal baat karta rehta hai.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===4){
+    c.innerHTML=`
+    <p>
+    Main perfect nahi hoon,<br>
+    par tumhari qadar karna jaanta hoon.<br>
+    Tumhara haath thaam kar,<br>
+    har mushkil se ladna jaanta hoon.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===5){
+    c.innerHTML=`
+    <p>
+    Agar zindagi ne kabhi rulaya,<br>
+    toh main tumhari aankhon se aansu nahi girne dunga.<br>
+    Aur agar tum hansi,<br>
+    toh main har wajah banna chahta hoon.
+    </p>
+    <button class="next" onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===6){
+    c.innerHTML=`
+    <p>
+    Aish… 🤍<br>
+    yeh sirf ek proposal nahi,<br>
+    yeh mere dil ka sach hai.<br><br>
+    Kya tum meri mohabbat qubool karogi?
+    </p>
+    <button class="yes" onclick="nextPage()">Yes ❤️</button>
+    <button class="no" onmouseover="moveNo(this)">No 🙈</button>
+    `;
+  }
+
+  if(page===7){
+    c.innerHTML=`
+    <p>
+    Aaj se nahi,<br>
+    balki hamesha ke liye…<br>
+    main tumhara saath chahta hoon.
+    </p>
+    <h2>I Love You, Aish ❤️</h2>
+    `;
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
